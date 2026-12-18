@@ -1,6 +1,6 @@
-# E2E Logistics Cost Optimization
+# 수입부터 고객까지, 물류비 절감 알고리즘
 
-> 수입항부터 고객까지, 물류 의사결정을 하나로 이어 비용을 줄이는 알고리즘
+> E2E Logistics Cost Optimization — 수입항부터 고객까지, 물류 의사결정을 하나로 이어 비용을 줄이는 알고리즘
 > 2024~2026년 데이터로 문제를 찾고, 2027년 실제 운영에 적용해 절감 효과를 매달 측정합니다.
 
 ![status](https://img.shields.io/badge/status-2027%20%EC%9A%B4%EC%98%81%20%EC%A0%81%EC%9A%A9%20%EC%A4%91%20%C2%B7%20%EB%A7%A4%EB%8B%AC%20%EC%84%B1%EA%B3%BC%20%EA%B0%B1%EC%8B%A0-blue) ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![tests](https://img.shields.io/badge/tests-9%20passed-brightgreen)
