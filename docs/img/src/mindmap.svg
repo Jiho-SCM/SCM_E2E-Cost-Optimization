@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <rect width="1200" height="700" rx="16" fill="#ffffff"/>
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#1F2A44">무엇을 만들었나</text>
+  <text x="60" y="90" font-size="17" fill="#5B6475">물류비가 새는 다섯 곳마다 알고리즘이 하나씩 붙어 있습니다</text>
+
+  <!-- connectors -->
+  <g stroke="#C3CCDA" stroke-width="3" fill="none">
+    <path d="M600 390 C520 330 420 230 330 200"/>
+    <path d="M600 390 C680 330 780 230 870 200"/>
+    <path d="M600 390 C500 410 380 420 300 450"/>
+    <path d="M600 390 C700 410 820 420 900 450"/>
+    <path d="M600 390 L600 560"/>
+  </g>
+
+  <!-- center -->
+  <circle cx="600" cy="390" r="92" fill="#1F3A6B"/>
+  <text x="600" y="382" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">물류비</text>
+  <text x="600" y="414" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">절감</text>
+
+  <!-- branch: 수입 -->
+  <rect x="70" y="120" width="330" height="170" rx="14" fill="#EEF3FB" stroke="#C9D6EE"/>
+  <text x="96" y="158" font-size="21" font-weight="700" fill="#2F5FB3">① 수입: 어느 항구로?</text>
+  <text x="96" y="194" font-size="17" fill="#3D4657">• 바다+트럭 합계가 가장 싼 항구 추천</text>
+  <text x="96" y="222" font-size="17" fill="#3D4657">• 포워더 여러 곳 견적 비교</text>
+  <text x="96" y="250" font-size="17" fill="#3D4657">• 트럭 운송 수수료 협상 근거</text>
+
+  <!-- branch: 보관 -->
+  <rect x="800" y="120" width="330" height="170" rx="14" fill="#F3EEFB" stroke="#D9CCEE"/>
+  <text x="826" y="158" font-size="21" font-weight="700" fill="#6A44B0">② 보관: 어느 센터에?</text>
+  <text x="826" y="194" font-size="17" fill="#3D4657">• 고객 지역과 가까운 센터로 입고</text>
+  <text x="826" y="222" font-size="17" fill="#3D4657">• 오래 쌓인 재고 먼저 처분</text>
+  <text x="842" y="250" font-size="17" fill="#3D4657">(자리값 = 사용 면적 기준 과금)</text>
+
+  <!-- branch: 출고 -->
+  <rect x="40" y="400" width="300" height="150" rx="14" fill="#EAF6EF" stroke="#BFE3CC"/>
+  <text x="66" y="438" font-size="21" font-weight="700" fill="#23794A">③ 출고: 어떤 트럭?</text>
+  <text x="66" y="474" font-size="17" fill="#3D4657">• 짐에 맞는 가장 작은 트럭</text>
+  <text x="66" y="502" font-size="17" fill="#3D4657">• 같은 날 같은 동네는 한 대로</text>
+  <text x="82" y="530" font-size="17" fill="#3D4657">(여러 곳 들르는 경유 배송)</text>
+
+  <!-- branch: 예외 -->
+  <rect x="860" y="400" width="300" height="150" rx="14" fill="#FFF6EC" stroke="#F2D3AE"/>
+  <text x="886" y="438" font-size="21" font-weight="700" fill="#B7651B">④ 예외 비용 줄이기</text>
+  <text x="886" y="474" font-size="17" fill="#3D4657">• 항구 무료 보관기간 넘김 방지</text>
+  <text x="886" y="502" font-size="17" fill="#3D4657">• 항구에서 짐 옮겨 싣는</text>
+  <text x="902" y="530" font-size="17" fill="#3D4657">추가 작업(CFS) 줄이기</text>
+
+  <!-- branch: 예측/측정 -->
+  <rect x="380" y="560" width="440" height="110" rx="14" fill="#F4F5F7" stroke="#D5D9E0"/>
+  <text x="406" y="598" font-size="21" font-weight="700" fill="#1F2A44">⑤ 미리 보고, 정직하게 재기</text>
+  <text x="406" y="632" font-size="17" fill="#3D4657">• AI 수요예측으로 4주 뒤 물량 예상</text>
+  <text x="406" y="658" font-size="17" fill="#3D4657">• 아낀 돈을 매달 같은 기준으로 측정</text>
+</svg>

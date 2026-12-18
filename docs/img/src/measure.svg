@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <rect width="1200" height="440" rx="16" fill="#ffffff"/>
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#1F2A44">아낀 돈은 어떻게 재나</text>
+  <text x="60" y="90" font-size="17" fill="#5B6475">작년보다 덜 썼다고 절감은 아닙니다. 물량이 줄거나 운임이 내려도 비용은 줄기 때문입니다.</text>
+
+  <rect x="60" y="130" width="380" height="170" rx="14" fill="#F4F5F7" stroke="#D5D9E0"/>
+  <text x="88" y="172" font-size="19" font-weight="700" fill="#5B6475">A. 예전 방식대로 했다면</text>
+  <text x="88" y="212" font-size="17" fill="#3D4657">이번 달 실제 물량과 이번 달 단가로</text>
+  <text x="88" y="240" font-size="17" fill="#3D4657">2026년식 결정을 했다고 가정해 계산</text>
+  <text x="88" y="276" font-size="15" fill="#8A93A3">(2026년 결정 습관을 규칙으로 고정)</text>
+
+  <text x="470" y="225" font-size="46" font-weight="800" fill="#8A93A3">−</text>
+
+  <rect x="520" y="130" width="330" height="170" rx="14" fill="#EEF3FB" stroke="#C9D6EE"/>
+  <text x="548" y="172" font-size="19" font-weight="700" fill="#2F5FB3">B. 실제로 쓴 돈</text>
+  <text x="548" y="212" font-size="17" fill="#3D4657">포워더·운송사 청구서 금액</text>
+  <text x="548" y="240" font-size="17" fill="#3D4657">(알고리즘 추천을 반영한 결과)</text>
+
+  <text x="880" y="225" font-size="46" font-weight="800" fill="#8A93A3">=</text>
+
+  <rect x="930" y="130" width="210" height="170" rx="14" fill="#EAF6EF" stroke="#BFE3CC"/>
+  <text x="958" y="172" font-size="19" font-weight="700" fill="#23794A">아낀 돈</text>
+  <text x="958" y="222" font-size="17" fill="#3D4657">물량·운임 변화가</text>
+  <text x="958" y="250" font-size="17" fill="#3D4657">빠진 순수 효과</text>
+
+  <rect x="60" y="330" width="1080" height="80" rx="12" fill="#FFF6EC" stroke="#F2D3AE"/>
+  <text x="88" y="364" font-size="17" fill="#1F2A44"><tspan font-weight="700">미리 시험했습니다.</tspan> 알고리즘을 쓰지 않은 2026년 12개월에 이 계산을 해 보니 "아낀 돈"이 평균 0%(±1.2% 안)로 나왔습니다.</text>
+  <text x="88" y="392" font-size="17" fill="#1F2A44">그래서 2027년에 매달 1.2%를 넘는 차이만 성과로 인정합니다.</text>
+</svg>

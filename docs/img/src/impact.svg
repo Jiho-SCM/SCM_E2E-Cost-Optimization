@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <rect width="1200" height="520" rx="16" fill="#ffffff"/>
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#1F2A44">운송비 100원 중 9~11원을 줄일 수 있었다</text>
+  <text x="60" y="90" font-size="17" fill="#5B6475">2026년 실제 물량·실제 계약단가 그대로, 결정 방식만 알고리즘으로 바꿔 다시 계산한 결과 (운송비 100원당 절감액)</text>
+  <!-- scale: 0..7 원 → x 330..1050 (1원 = 100px) -->
+  <g stroke="#E6E9EF">
+    <line x1="330" y1="120" x2="330" y2="430"/><line x1="430" y1="120" x2="430" y2="430"/><line x1="530" y1="120" x2="530" y2="430"/>
+    <line x1="630" y1="120" x2="630" y2="430"/><line x1="730" y1="120" x2="730" y2="430"/><line x1="830" y1="120" x2="830" y2="430"/>
+    <line x1="930" y1="120" x2="930" y2="430"/>
+  </g>
+  <g font-size="14" fill="#8A93A3" text-anchor="middle">
+    <text x="330" y="452">0원</text><text x="430" y="452">1원</text><text x="530" y="452">2원</text><text x="630" y="452">3원</text>
+    <text x="730" y="452">4원</text><text x="830" y="452">5원</text><text x="930" y="452">6원</text>
+  </g>
+  <g font-size="19" fill="#1F2A44" text-anchor="end">
+    <text x="310" y="160" font-weight="700">출고 트럭 크기·합승</text>
+    <text x="310" y="220">수입 항구 선택</text>
+    <text x="310" y="280">출고 센터 선택</text>
+    <text x="310" y="340">항구 추가 작업 줄이기</text>
+    <text x="310" y="400">운송 수수료 협상</text>
+  </g>
+  <!-- bars -->
+  <rect x="330" y="138" width="350" height="32" rx="5" fill="#23794A"/>
+  <rect x="680" y="138" width="250" height="32" rx="5" fill="#23794A" fill-opacity="0.35"/>
+  <text x="942" y="161" font-size="18" font-weight="700" fill="#1F2A44">3.5~6.0원</text>
+  <rect x="330" y="198" width="197" height="32" rx="5" fill="#8A93A3"/>
+  <text x="539" y="221" font-size="18" fill="#1F2A44">2.0원</text>
+  <rect x="330" y="258" width="173" height="32" rx="5" fill="#8A93A3"/>
+  <text x="515" y="281" font-size="18" fill="#1F2A44">1.7원 (센터 재고에 따라 그 이하)</text>
+  <rect x="330" y="318" width="75" height="32" rx="5" fill="#8A93A3"/>
+  <text x="417" y="341" font-size="18" fill="#1F2A44">0.8원</text>
+  <rect x="330" y="378" width="72" height="32" rx="5" fill="#8A93A3"/>
+  <text x="414" y="401" font-size="18" fill="#1F2A44">0.7원</text>
+  <text x="60" y="492" font-size="15" fill="#5B6475">출고 트럭의 진한 부분은 보수적으로 잡은 값, 옅은 부분은 낙관적으로 잡은 값. 2026년 1톤 트럭은 짐칸의 약 1/3만 채우고 다녔습니다.</text>
+</svg>

@@ -25,7 +25,7 @@ def fmt(v, suffix="%"):
 def verdict(v, band):
     if v is None:
         return "-"
-    return "성과" if v > band else ("악화" if v < -band else "잡음 범위")
+    return "성과" if v > band else ("악화" if v < -band else "오차 범위")
 
 
 def render(p: dict) -> str:
@@ -54,10 +54,10 @@ def update_readme(p: dict) -> None:
     text = path.read_text(encoding="utf-8")
     t = p["total"]
     row = f"| [{p['month']}](reports/{p['month']}.md) | {fmt(t['realized_pct'])} | {fmt(t['potential_pct'])} | {verdict(t['realized_pct'], NOISE['total'])} |"
-    head = "| 월 | 반사실 대비 실현 절감률 | 추천을 모두 따랐다면 | 판정 |\n|---|---|---|---|\n"
+    head = "| 월 | 실제로 아낀 비율 | 추천을 다 따랐다면 | 판정 |\n|---|---|---|---|\n"
     start = text.index(head) + len(head)
     end = text.index("\n\n", start)
-    rows = [r for r in text[start:end].splitlines() if r.strip() and "매달 갱신" not in r and f"[{p['month']}]" not in r]
+    rows = [r for r in text[start:end].splitlines() if r.strip() and "예정" not in r and f"[{p['month']}]" not in r]
     rows.append(row)
     rows.sort()
     path.write_text(text[:start] + "\n".join(rows) + text[end:], encoding="utf-8")

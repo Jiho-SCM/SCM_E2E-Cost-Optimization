@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <rect width="1200" height="560" rx="16" fill="#ffffff"/>
+  <text x="60" y="62" font-size="30" font-weight="700" fill="#1F2A44">한 장 요약</text>
+  <text x="60" y="96" font-size="18" fill="#5B6475">에어컨을 해외에서 들여와 고객에게 배송하기까지, 네 구간의 물류비를 한 번에 줄입니다</text>
+
+  <!-- flow -->
+  <g font-size="19" font-weight="700" text-anchor="middle">
+    <rect x="60" y="130" width="200" height="74" rx="12" fill="#EEF3FB" stroke="#C9D6EE"/>
+    <text x="160" y="175" fill="#1F2A44">해외 공장·항구</text>
+    <rect x="370" y="130" width="200" height="74" rx="12" fill="#EEF3FB" stroke="#C9D6EE"/>
+    <text x="470" y="175" fill="#1F2A44">국내 항구</text>
+    <rect x="680" y="130" width="200" height="74" rx="12" fill="#EEF3FB" stroke="#C9D6EE"/>
+    <text x="780" y="175" fill="#1F2A44">물류센터 (보관)</text>
+    <rect x="990" y="130" width="150" height="74" rx="12" fill="#EEF3FB" stroke="#C9D6EE"/>
+    <text x="1065" y="175" fill="#1F2A44">고객</text>
+  </g>
+  <g stroke="#8A96AA" stroke-width="3" fill="#8A96AA">
+    <line x1="266" y1="167" x2="356" y2="167"/><path d="M364 167 l-12 -7 v14z"/>
+    <line x1="576" y1="167" x2="666" y2="167"/><path d="M674 167 l-12 -7 v14z"/>
+    <line x1="886" y1="167" x2="976" y2="167"/><path d="M984 167 l-12 -7 v14z"/>
+  </g>
+  <g font-size="15" fill="#5B6475" text-anchor="middle">
+    <text x="315" y="152">배</text>
+    <text x="625" y="152">트럭</text>
+    <text x="935" y="152">트럭 배송</text>
+  </g>
+
+  <!-- cards -->
+  <g>
+    <rect x="60" y="270" width="340" height="210" rx="14" fill="#FFF6EC" stroke="#F2D3AE"/>
+    <text x="88" y="312" font-size="16" font-weight="700" fill="#B7651B">문제</text>
+    <text x="88" y="350" font-size="22" font-weight="700" fill="#1F2A44">구간마다 따로 결정</text>
+    <text x="88" y="390" font-size="17" fill="#3D4657">항구, 센터, 트럭을 각 담당자가</text>
+    <text x="88" y="416" font-size="17" fill="#3D4657">따로 정하다 보니 전체로는</text>
+    <text x="88" y="442" font-size="17" fill="#3D4657">더 비싼 길을 고르고 있었음</text>
+
+    <rect x="430" y="270" width="340" height="210" rx="14" fill="#EEF3FB" stroke="#C9D6EE"/>
+    <text x="458" y="312" font-size="16" font-weight="700" fill="#2F5FB3">해결</text>
+    <text x="458" y="350" font-size="22" font-weight="700" fill="#1F2A44">결정마다 최저비용 추천</text>
+    <text x="458" y="390" font-size="17" fill="#3D4657">3년치 실적과 계약단가로</text>
+    <text x="458" y="416" font-size="17" fill="#3D4657">"이번 건은 이렇게 하면 가장 싸다"를</text>
+    <text x="458" y="442" font-size="17" fill="#3D4657">알고리즘이 담당자에게 알려줌</text>
+
+    <rect x="800" y="270" width="340" height="210" rx="14" fill="#EAF6EF" stroke="#BFE3CC"/>
+    <text x="828" y="312" font-size="16" font-weight="700" fill="#23794A">효과</text>
+    <text x="828" y="356" font-size="20" fill="#1F2A44">운송비 100원 중</text>
+    <text x="828" y="410" font-size="46" font-weight="800" fill="#23794A">9~11원</text>
+    <text x="1010" y="410" font-size="22" font-weight="700" fill="#1F2A44">절감 가능</text>
+    <text x="828" y="446" font-size="15" fill="#5B6475">2026년 실제 데이터로 검증</text>
+  </g>
+  <text x="60" y="528" font-size="16" fill="#5B6475">2027년 1월부터 실제 업무에 적용하고, 매달 실제로 아낀 비용을 이 저장소에 공개합니다.</text>
+</svg>
