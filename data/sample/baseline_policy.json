@@ -1,0 +1,48 @@
+{
+  "pod_by_forwarder_origin_dc": {
+    "FW1|INLAND_CHINA|DC_A": "INCHEON",
+    "FW1|INLAND_CHINA|DC_B": "INCHEON",
+    "FW1|INLAND_CHINA|DC_C": "INCHEON",
+    "FW1|SOUTH_CHINA_1|DC_A": "INCHEON",
+    "FW1|SOUTH_CHINA_1|DC_B": "INCHEON",
+    "FW1|SOUTH_CHINA_1|DC_C": "INCHEON",
+    "FW2|EAST_CHINA|DC_A": "INCHEON",
+    "FW2|EAST_CHINA|DC_B": "INCHEON",
+    "FW2|EAST_CHINA|DC_C": "INCHEON",
+    "FW2|SOUTH_CHINA_2|DC_A": "INCHEON",
+    "FW2|SOUTH_CHINA_2|DC_B": "INCHEON",
+    "FW2|SOUTH_CHINA_2|DC_C": "INCHEON",
+    "FW3|SOUTHEAST_ASIA|DC_A": "INCHEON",
+    "FW3|SOUTHEAST_ASIA|DC_B": "INCHEON",
+    "FW3|SOUTHEAST_ASIA|DC_C": "INCHEON"
+  },
+  "dc_share_by_region": {
+    "강원": {
+      "DC_A": 0.6441365600340792,
+      "DC_B": 0.35586343996592085
+    },
+    "경상": {
+      "DC_A": 0.6129856722611167,
+      "DC_B": 0.38701432773888333
+    },
+    "수도권": {
+      "DC_A": 0.6206558673190781,
+      "DC_B": 0.21368371991429025,
+      "DC_C": 0.16566041276663165
+    },
+    "전라": {
+      "DC_A": 0.5735574865870117,
+      "DC_B": 0.4264425134129884
+    },
+    "제주": {
+      "DC_A": 0.5932701226424817,
+      "DC_B": 0.4067298773575183
+    },
+    "충청": {
+      "DC_A": 0.43914905700560825,
+      "DC_B": 0.5608509429943918
+    }
+  },
+  "exception_krw_per_container": 51431.25,
+  "dispatch": "order_by_order"
+}

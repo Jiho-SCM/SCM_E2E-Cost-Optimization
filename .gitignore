@@ -1,0 +1,9 @@
+data/private/
+*.xlsx
+*.xlsm
+*.msg
+*.doc
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
