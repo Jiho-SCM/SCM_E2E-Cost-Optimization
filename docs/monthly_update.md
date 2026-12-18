@@ -4,26 +4,29 @@
 
 ## 1. 비공개 저장소에서 (실제 데이터)
 
-1. 그 달의 원본을 표준 형식으로 변환해 `data/private/2027/`에 넣습니다.
-   - `containers.csv`: 실제 하역항(`pod`), 입고센터, ETA, 이송일
-   - `orders.csv`: 실제 출고센터(`dc`), 배차 추천을 따랐는지(`dispatch_followed`)
-   - 단가표: 그 달에 적용된 계약단가 (요율이 바뀌었으면 새 요율)
-2. 리포트를 만듭니다.
+1. 그 달 원본을 표준 형식으로 변환합니다: `python convert/run_convert.py`
+2. 월 마감을 돌립니다.
    ```bash
-   python scripts/run_monthly.py --month 2027-03 \
-       --data data/private/2027 --policy data/private/baseline_policy.json \
-       --out reports/2027-03.md
+   python monthly/run_month.py --data data/private/2027 --month 2027-03 --fee <그 달 수수료율>
    ```
-3. 리포트에 절대 금액·물량이 없는지 확인합니다 (`pytest`의 공개 점검 테스트와 같은 기준).
+   - `recommendations_*.csv`: 추천과 자동 채택 판정
+   - `not_followed_sample.csv`: 미채택 상위 건 → 담당자가 사유 기록표에 사유를 적음
+   - `report_private.md`: 금액 포함 (비공개)
+   - `public.json`: 비율만
+3. 사유 기록표의 '월별 채택률' 시트에 그 달 추천·채택 건수를 옮깁니다.
 
 ## 2. 공개 저장소로
 
-1. `reports/2027-03.md`만 공개 저장소로 복사합니다.
-2. README의 '2027년 누적 성과' 표에 한 줄을 추가합니다.
-3. 규칙을 바꿨다면 리포트의 '이번 달 규칙 변경'과 커밋 메시지에 이유를 적습니다.
-4. 커밋 메시지 예: `report: 2027-03 (실현 6.1%, 하역항 규칙 평택 추가)`
+```bash
+python scripts/publish_month.py path/to/public.json   # reports/2027-03.md + README 표 한 줄
+pytest -q
+git commit -am "report: 2027-03 (실현 x.x%, 판정: 성과/잡음 범위)"
+```
+
+- `publish_month.py`는 1,000 이상의 숫자가 있으면 멈춥니다.
+- 규칙을 바꿨다면 리포트의 '이번 달 규칙 변경'과 커밋 메시지에 이유를 적습니다.
 
 ## 분기마다
 
-- 3개월 누적으로 레버별 효과를 해석하고, 잘 안 된 레버의 원인(채택률, 운영 제약)을 정리합니다.
-- 기준 정책은 바꾸지 않습니다. 바꿔야 한다면 `docs/methodology.md`에 변경 이력을 남깁니다.
+- 3개월 누적으로 레버별 효과를 해석하고, 채택률이 낮은 레버는 미채택 사유를 묶어 원인을 정리합니다.
+- 기준 방식은 바꾸지 않습니다. 바꿔야 한다면 새 버전(v2)으로 만들고 `docs/methodology.md`에 이력을 남깁니다.

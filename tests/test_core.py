@@ -65,3 +65,18 @@ def test_report_has_no_absolute_amounts(data):
     # 공개 리포트에는 1,000 이상의 숫자(금액·물량)가 없어야 한다 (연도-월 표기 제외)
     numbers = re.findall(r"(?<![\d-])\d[\d,]{3,}(?![\d-])", md)
     assert not [n for n in numbers if not re.fullmatch(r"20\d\d", n)], numbers
+
+
+def test_publish_month_has_no_absolute_numbers():
+    import importlib.util
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("pm", root / "scripts" / "publish_month.py")
+    pm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pm)
+    p = json.loads((root / "tests" / "fixtures" / "public_sample.json").read_text(encoding="utf-8"))
+    md = pm.render(p)
+    numbers = re.findall(r"(?<![\d-])\d[\d,]{3,}(?![\d-])", md)
+    assert not [n for n in numbers if not re.fullmatch(r"20\d\d", n)], numbers
+    assert "성과" in md  # 실현 2.4% > 잡음 범위 1.2%
