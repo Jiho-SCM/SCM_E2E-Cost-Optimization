@@ -36,7 +36,7 @@
 | 센터 배정 | 권역별 최소 출고비 센터 → 입고 배정 비중 | `decisions/center_assignment.py` |
 | 출고 배차 | 택배 전환, 같은 날·같은 배송지 합치기 | `decisions/dispatch.py` |
 | 보관 재고 | PLT당 월 보관비 × 예상 소진 개월로 우선순위 | `decisions/storage.py` |
-| 수요예측 | 권역 × 모델 × 주 (기준 모델 → 딥러닝 비교) | 2027년 1분기 추가 예정 |
+| 수요예측 | 권역 × 품목군 × 주, 1~8주 앞 (기준 모델 vs 딥러닝) | `forecast.py` |
 
 알고리즘은 사람 대신 결정하지 않고, **결정 지점마다 추천을 냅니다.** 담당자가 추천을 따랐는지와 그 결과를 매달 기록합니다.
 
@@ -49,10 +49,12 @@ pip install -r requirements.txt
 python scripts/generate_synthetic.py           # 합성 데이터 생성 (data/sample/)
 python scripts/run_backtest.py                 # 백테스트 + 기준 정책 고정 → reports/backtest_2026_synthetic.md
 python scripts/run_monthly.py --month 2027-06  # 월별 리포트 (데모) → reports/demo/2027-06.md
+python scripts/run_forecast.py                 # 수요예측 백테스트 (합성) → reports/forecast_synthetic.md
 pytest -q
 ```
 
 - **실데이터 백테스트 (비율만 공개): [reports/backtest_2026_actual.md](reports/backtest_2026_actual.md)** — 전체 운송비 대비 잠재 절감 8.7~11.2%
+- **수요예측 백테스트: [reports/forecast_2026_actual.md](reports/forecast_2026_actual.md)** — 4주 권역 물량 WAPE 계절 나이브 47.3% → 딥러닝 28.4%
 - 합성 데이터 백테스트 (코드 재현용): [reports/backtest_2026_synthetic.md](reports/backtest_2026_synthetic.md)
 
 ## 4. 실적: 2027년 반사실(counterfactual) 측정
@@ -121,6 +123,7 @@ pytest -q
 - [x] 공개 저장소 뼈대, 합성 데이터, 백테스트
 - [x] 2026 실데이터 백테스트, 월 마감 리허설 (2026년 12월)
 - [ ] 2026 기준선 v1 고정 (2027년 1월 둘째 주)
-- [ ] 수요예측 모델: 기준 모델 vs 딥러닝 비교 (2027년 1분기)
+- [x] 수요예측 모델: 기준 모델 vs 딥러닝 비교 (2026년 12월)
+- [ ] 수요예측을 입고 계획·보관 면적 계획에 연결 (2027년 1분기)
 - [ ] 2027년 월별 성과 리포트 (매월)
 - [ ] 2027년 연간 결과 정리

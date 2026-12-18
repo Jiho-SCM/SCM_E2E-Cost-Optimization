@@ -80,3 +80,16 @@ def test_publish_month_has_no_absolute_numbers():
     numbers = re.findall(r"(?<![\d-])\d[\d,]{3,}(?![\d-])", md)
     assert not [n for n in numbers if not re.fullmatch(r"20\d\d", n)], numbers
     assert "성과" in md  # 실현 2.4% > 잡음 범위 1.2%
+
+
+def test_forecast_baselines_run_and_are_leak_free():
+    from e2e_cost import forecast as F
+    w = F.synthetic_weekly()
+    d = F.Data(w)
+    r = F.rolling_backtest(d, [104, 120], models=("naive", "sn"))
+    tab = F.wape_table(r)
+    assert set(tab.index) == {"naive", "sn"} and (tab > 0).all().all()
+    # 예측 시점 이후 값을 바꿔도 예측은 그대로여야 한다 (미래 정보 누수 없음)
+    p1 = d.sn(110)
+    d.Y[110:] *= 5
+    assert (d.sn(110) == p1).all()
