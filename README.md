@@ -3,7 +3,7 @@
 > E2E Logistics Cost Optimization — 수입항부터 고객까지, 물류 의사결정을 하나로 이어 비용을 줄이는 알고리즘
 > 2024~2026년 데이터로 문제를 찾고, 2027년 실제 운영에 적용해 절감 효과를 매달 측정합니다.
 
-![status](https://img.shields.io/badge/status-2027%20%EC%9A%B4%EC%98%81%20%EC%A0%81%EC%9A%A9%20%EC%A4%91%20%C2%B7%20%EB%A7%A4%EB%8B%AC%20%EC%84%B1%EA%B3%BC%20%EA%B0%B1%EC%8B%A0-blue) ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![tests](https://img.shields.io/badge/tests-9%20passed-brightgreen)
+![status](https://img.shields.io/badge/status-2027%20%EC%9A%B4%EC%98%81%20%EC%A0%81%EC%9A%A9%20%EC%A4%91%20%C2%B7%20%EB%A7%A4%EB%8B%AC%20%EC%84%B1%EA%B3%BC%20%EA%B0%B1%EC%8B%A0-blue) ![python](https://img.shields.io/badge/python-3.11%2B-blue) [![tests](https://github.com/Jiho-SCM/SCM_E2E-Cost-Optimization/actions/workflows/test.yml/badge.svg)](https://github.com/Jiho-SCM/SCM_E2E-Cost-Optimization/actions/workflows/test.yml)
 
 ## 한눈에 보기
 
@@ -39,8 +39,10 @@
 | D | 프리타임 초과, 센터 직반입 불가로 인한 항구 작업비 | 이송 일정·입고 방식 |
 | E | 1~2대만 실은 1톤 배차, 같은 날 같은 곳 추가 차량 | 출고 배차 |
 | G | 장기 재고가 보관 면적(사용 면적 기준 과금)을 차지 | 재고 처분·판촉 |
+| C | 출발항마다 포워더 한 곳에 배분 → 가격 비교 불가 | 해상운임 입찰 |
+| F | 내륙운송 계약에 포워더 수수료가 얹힘 | 내륙운송 계약 |
 
-(C 해상운임 입찰, F 포워더 수수료는 협상 레버라 이 알고리즘의 측정 대상에서 뺍니다.)
+A·B·E는 알고리즘 추천으로, C·F는 협상으로 줄이는 레버입니다. D·G는 금액 합계에 넣지 않고 지표로 추적합니다.
 
 ## 2. 개선: 새 프로세스와 알고리즘
 
@@ -49,9 +51,10 @@
 | 통합 원가 테이블 | B/L → 컨테이너 → 모델 → 센터 → 배차를 잇고, 비용을 PLT 기준으로 배분 | `src/e2e_cost/pipeline.py` |
 | 하역항 선택 | `argmin(해상운임 × 환율 + 부대비 + 내륙운임)` | `decisions/port_selection.py` |
 | 센터 배정 | 권역별 최소 출고비 센터 → 입고 배정 비중 | `decisions/center_assignment.py` |
-| 출고 배차 | 택배 전환, 같은 날·같은 배송지 합치기 | `decisions/dispatch.py` |
+| 출고 배차 | 실을 수 있는 가장 싼 차량 선택, 같은 날·같은 지역 착지 경유 합적 | `decisions/dispatch.py` |
 | 보관 재고 | PLT당 월 보관비 × 예상 소진 개월로 우선순위 | `decisions/storage.py` |
-| 수요예측 | 권역 × 품목군 × 주, 1~8주 앞 (기준 모델 vs 딥러닝) | `forecast.py` |
+| 수요예측 | 권역 × 품목군 × 주, 1~8주 앞 (기준 모델 vs 딥러닝) | `src/e2e_cost/forecast.py` |
+| 성과 측정 | 기준 방식 고정, 월 마감, 채택 자동 판정, 공개 리포트 생성 | `evaluation.py`, `scripts/publish_month.py` |
 
 알고리즘은 사람 대신 결정하지 않고, **결정 지점마다 추천을 냅니다.** 담당자가 추천을 따랐는지와 그 결과를 매달 기록합니다.
 
@@ -94,7 +97,7 @@ pytest -q
 월별 업데이트 절차는 [docs/monthly_update.md](docs/monthly_update.md)에 있습니다.
 
 <details>
-<summary>데모: 합성 데이터로 돌린 2027년 월별 리포트 예시 (추천 채택 60% 가정)</summary>
+<summary>데모(가상): 합성 데이터로 만든 월별 리포트 형식 예시 — 실제 성과 아님</summary>
 
 | 월 | 실현 절감률 | 잠재 절감률 |
 |---|---|---|
@@ -125,9 +128,10 @@ pytest -q
 │   ├── pipeline.py       # 통합 원가 테이블
 │   ├── decisions/        # 하역항 · 센터 · 배차 · 보관
 │   ├── evaluation.py     # 기준 정책 vs 알고리즘, 반사실 비교
+│   ├── forecast.py       # 수요예측 (기준 모델 vs 딥러닝)
 │   └── report.py         # 월별 리포트 (상대 지표만)
-├── scripts/              # 실행 스크립트
-├── reports/              # 월별 성과 리포트
+├── scripts/              # 백테스트, 수요예측, 월별 리포트 공개(publish_month.py)
+├── reports/              # 백테스트 결과, 월별 성과 리포트 (demo/는 가상 예시)
 ├── docs/                 # 방법론, 익명화 원칙
 └── tests/
 ```
